@@ -26,7 +26,7 @@ int solution(vector<vector<int>> beginning, vector<vector<int>> target) {
         // 모든 칸 확인하기.
         for(int r = 0; r < beginning.size(); r++){
             for(int c = 0; c < beginning[0].size(); c++){
-                if(beginning[r][c] ^ row[r] ^ col[c] != target[r][c]){
+                if((beginning[r][c] ^ row[r] ^ col[c]) != target[r][c]){
                     answer = -1;
                     return answer;
                 }
