@@ -18,9 +18,12 @@ void infoparsing(vector<string>& data){
         int score = stoi(words[4]);
         
         string f[4] = {words[0], words[1], words[2], words[3]};
+        
+        // 가능한 키 조합은 16개 2^4
         for(int m = 0; m < 16; m++){
             string key = "";
             for(int i = 0; i < 4; i++){
+                // m & (1 << i) 일때 i 번째 자리에 "-" 삽입
                 if(m & (1 << i)) key += "-";
                 else key += f[i];
             }
